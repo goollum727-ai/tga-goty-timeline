@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TGA 年度最佳游戏时间线</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101114;
+      --panel: #181a1f;
+      --panel-2: #20232a;
+      --ink: #f5f1e8;
+      --muted: #b7b0a3;
+      --line: rgba(245, 241, 232, .14);
+      --gold: #e5b94f;
+      --red: #d95c46;
+      --cyan: #63b7be;
+      --green: #83b86d;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .32);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(115deg, rgba(99, 183, 190, .14), transparent 34%),
+        linear-gradient(245deg, rgba(217, 92, 70, .14), transparent 36%),
+        var(--bg);
+      color: var(--ink);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 88vh;
+      display: grid;
+      align-items: end;
+      padding: 44px 0 58px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(16, 17, 20, .1), var(--bg)),
+        url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1800&q=80") center / cover;
+      box-shadow: inset 0 0 0 100vmax rgba(0, 0, 0, .38);
+      clip-path: inset(0 -100vmax);
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 34px;
+      grid-template-columns: 1fr;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-copy {
+      display: grid;
+      justify-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 38px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .eyebrow::after {
+      content: "";
+      width: 38px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    h1 {
+      max-width: 860px;
+      margin: 0;
+      font-size: clamp(42px, 8vw, 92px);
+      line-height: .92;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 22px 0 0;
+      color: #ebe3d4;
+      font-size: clamp(17px, 2.2vw, 22px);
+      line-height: 1.65;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      background: rgba(16, 17, 20, .78);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    .fact {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 14px;
+      padding: 13px 0;
+      border-right: 1px solid var(--line);
+      border-bottom: 0;
+      text-align: left;
+    }
+
+    .fact:last-child {
+      border-right: 0;
+    }
+
+    .fact strong {
+      color: var(--gold);
+      font-size: 22px;
+    }
+
+    .fact span {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(16, 17, 20, .88);
+      backdrop-filter: blur(18px);
+    }
+
+    .controls-inner {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .select-wrap,
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    select,
+    input {
+      width: 180px;
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--ink);
+      padding: 0 12px;
+      outline: none;
+    }
+
+    input {
+      width: min(320px, 42vw);
+    }
+
+    main {
+      padding: 44px 0 70px;
+    }
+
+    .note {
+      display: grid;
+      grid-template-columns: 6px 1fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 30px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .note::before {
+      content: "";
+      border-radius: 4px;
+      background: linear-gradient(var(--gold), var(--red), var(--cyan));
+    }
+
+    .timeline {
+      display: grid;
+      gap: 22px;
+    }
+
+    .game-card {
+      display: grid;
+      grid-template-columns: minmax(260px, .85fr) minmax(0, 1.15fr);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .01)), var(--panel);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, .24);
+    }
+
+    .video-box {
+      position: relative;
+      min-height: 300px;
+      background: #000;
+    }
+
+    .video-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-box video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000;
+      object-fit: cover;
+    }
+
+    .video-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, .08), rgba(0, 0, 0, .72)),
+        var(--poster, linear-gradient(135deg, #20232a, #101114)) center / cover;
+      text-align: center;
+    }
+
+    .video-fallback div {
+      max-width: 360px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(16, 17, 20, .78);
+      backdrop-filter: blur(12px);
+    }
+
+    .video-fallback strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-size: 16px;
+    }
+
+    .video-fallback p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 13px;
+    }
+
+    .embed-placeholder {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      padding: 0;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, .08), rgba(0, 0, 0, .72)),
+        var(--poster, linear-gradient(135deg, #20232a, #101114)) center / cover;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .native-poster {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      padding: 0;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, .04), rgba(0, 0, 0, .58)),
+        var(--poster, linear-gradient(135deg, #20232a, #101114)) center / cover;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .native-poster.hidden {
+      display: none;
+    }
+
+    .embed-play-button {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      border: 1px solid rgba(229, 185, 79, .56);
+      border-radius: 999px;
+      padding: 0 13px 0 11px;
+      background: rgba(16, 17, 20, .9);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .embed-play-button span {
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #16130c;
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    .embed-hint {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .video-badge {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(16, 17, 20, .86);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .source-tag {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(16, 17, 20, .86);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .game-body {
+      display: grid;
+      gap: 20px;
+      padding: 24px;
+    }
+
+    .topline {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .year {
+      color: var(--gold);
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .score {
+      display: grid;
+      place-items: center;
+      width: 74px;
+      aspect-ratio: 1;
+      border: 2px solid color-mix(in srgb, var(--score-color), white 18%);
+      border-radius: 50%;
+      color: var(--score-color);
+      background: rgba(255, 255, 255, .04);
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .score small {
+      display: block;
+      margin-top: -4px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .game-title {
+      margin: 0;
+      font-size: clamp(25px, 4vw, 42px);
+      line-height: 1.06;
+      letter-spacing: 0;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .meta li {
+      min-height: 30px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, .03);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .desc {
+      margin: 0;
+      color: #ddd5c8;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel-2);
+      color: var(--ink);
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .btn.primary {
+      border-color: rgba(229, 185, 79, .55);
+      background: color-mix(in srgb, var(--gold), #111 72%);
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        min-height: auto;
+        padding-top: 96px;
+      }
+
+      .hero-grid,
+      .game-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-facts {
+        grid-template-columns: 1fr;
+      }
+
+      .fact {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .fact:last-child {
+        border-bottom: 0;
+      }
+
+      .controls-inner {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .select-wrap,
+      .search-wrap {
+        justify-content: space-between;
+      }
+
+      select,
+      input {
+        width: min(62vw, 340px);
+      }
+
+      .video-box {
+        min-height: auto;
+        aspect-ratio: 16 / 9;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .shell {
+        width: min(100% - 22px, 1180px);
+      }
+
+      .fact {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .game-body {
+        padding: 18px;
+      }
+
+      .year {
+        font-size: 34px;
+      }
+
+      .score {
+        width: 62px;
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">The Game Awards · Game of the Year</div>
+        <h1>TGA 年度最佳游戏</h1>
+        <p class="lead">TGA 从 2014 年开始颁发年度最佳游戏奖，所以这份时间线覆盖 2014 至最近一届。每年卡片包含获奖游戏、开发发行信息、媒体均分参考，以及一段约 1 分钟的官方视频片段。</p>
+      </div>
+      <aside class="hero-facts" aria-label="数据说明">
+        <div class="fact">
+          <strong>12</strong>
+          <span>届 TGA 年度最佳游戏，按颁奖年份从新到旧排列。</span>
+        </div>
+        <div class="fact">
+          <strong>60s</strong>
+          <span>优先使用 MP4 / HLS 直连视频，部分条目采用页面内嵌播放器。</span>
+        </div>
+        <div class="fact">
+          <strong>MC</strong>
+          <span>TGA 不发布评分；页面评分采用 Metacritic 媒体均分参考。</span>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <nav class="controls" aria-label="筛选">
+    <div class="shell controls-inner">
+      <label class="select-wrap">
+        排列
+        <select id="sort">
+          <option value="desc">年份从新到旧</option>
+          <option value="asc">年份从旧到新</option>
+          <option value="score">评分从高到低</option>
+        </select>
+      </label>
+      <label class="search-wrap">
+        搜索
+        <input id="search" type="search" placeholder="游戏、开发商、平台">
+      </label>
+    </div>
+  </nav>
+
+  <main class="shell">
+    <section class="note">
+      <p>说明：The Game Awards 的年度最佳游戏奖项始于 2014 年。2001-2013 年没有 TGA 年度最佳游戏可列。评分并非 TGA 官方打分，而是对应游戏常见首发版本的 Metacritic 媒体均分参考，用于让页面有统一的可比较指标。页面优先使用 Steam 官方 MP4 / HLS 视频流；没有稳定官方直连源的条目，使用 Dailymotion 等可页面内播放的替代视频。</p>
+    </section>
+
+    <section id="timeline" class="timeline" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      资料口径：TGA 年度最佳游戏获奖名单参考 The Game Awards 历年获奖页及公开获奖报道；评分参考 Metacritic 媒体均分。可播放视频优先来自 Steam 官方商店的宣传片流或 MP4；主机独占或无稳定直连源的条目使用可嵌入替代视频，并保留游戏官网入口。
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"></script>
+  <script>
+    const games = [
+      {
+        year: 2025,
+        title: "Clair Obscur: Expedition 33",
+        developer: "Sandfall Interactive",
+        publisher: "Kepler Interactive",
+        score: 92,
+        platforms: "PS5 / Xbox Series X|S / PC",
+        video: "2VaYas3bYvA",
+        start: 8,
+        hls: "https://video.akamai.steamstatic.com/store_trailers/1903340/876247/5c4709c3a98d932003a6b85bd5e4bfcd6a777e7a/1748581603/hls_264_master.m3u8?t=1745478082",
+        poster: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257129803/a409d62da478b6b9fdceeb05a1281805fe7a0dae/movie_600x337.jpg?t=1745478082",
+        source: "Steam 官方宣传片",
+        website: "https://www.expedition33.com/",
+        official: "https://store.steampowered.com/app/1903340/Clair_Obscur_Expedition_33/",
+        desc: "法国工作室 Sandfall 的首作，以回合制战斗、即时反应机制和强烈美术风格拿下 2025 年年度最佳游戏。"
+      },
+      {
+        year: 2024,
+        title: "Astro Bot",
+        developer: "Team Asobi",
+        publisher: "Sony Interactive Entertainment",
+        score: 94,
+        platforms: "PS5",
+        video: "wHMNQzLG_Jg",
+        start: 2,
+        mp4: "https://vulcan.dl.playstation.net/img/rnd/202409/0409/669652cc45aaa167cc13ae6338c1183d64a7d6a09affc989.mp4",
+        hls: "",
+        poster: "https://gmedia.playstation.com/is/image/SIEPDC/Astro-Bot-key-features-screenshot-04-en-24may24?$1600px$",
+        source: "PlayStation 官网 MP4",
+        website: "https://www.playstation.com/en-us/games/astro-bot/",
+        official: "https://www.playstation.com/en-us/games/astro-bot/",
+        desc: "Team Asobi 把 PlayStation 的硬件记忆、精密关卡和轻快平台动作揉成一部高密度的欢乐作品。"
+      },
+      {
+        year: 2023,
+        title: "Baldur's Gate 3",
+        developer: "Larian Studios",
+        publisher: "Larian Studios",
+        score: 96,
+        platforms: "PC / PS5 / Xbox Series X|S",
+        video: "1T22wNvoNiU",
+        start: 0,
+        hls: "https://video.akamai.steamstatic.com/store_trailers/1086940/593544/008e33be9c000c5fdb38e630f13b1d5917d4561d/1750615002/hls_264_master.m3u8?t=1695393579",
+        poster: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256961600/movie.293x165.jpg?t=1695393579",
+        source: "Steam 官方宣传片",
+        website: "https://baldursgate3.game/",
+        official: "https://store.steampowered.com/app/1086940/Baldurs_Gate_3/",
+        desc: "以 D&D 规则为核心，凭借高自由度叙事、群像角色和系统互动成为现代 CRPG 的标志性作品。"
+      },
+      {
+        year: 2022,
+        title: "Elden Ring",
+        developer: "FromSoftware",
+        publisher: "Bandai Namco Entertainment",
+        score: 96,
+        platforms: "PS4 / PS5 / Xbox / PC",
+        video: "E3Huy2cdih0",
+        start: 4,
+        hls: "https://video.akamai.steamstatic.com/store_trailers/1245620/390659/2db1ca9ca92d9f39b73a482379c3e3ab6b7f43fd/1750649941/hls_264_master.m3u8?t=1646817771",
+        poster: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256845705/movie.293x165.jpg?t=1646817771",
+        source: "Steam 官方宣传片",
+        website: "https://www.bandainamcoent.com/games/elden-ring",
+        official: "https://store.steampowered.com/app/1245620/ELDEN_RING/",
+        desc: "魂系战斗与开放世界结构结合，交出了一座危险、神秘、几乎处处能被探索奖励的交界地。"
+      },
+      {
+        year: 2021,
+        title: "It Takes Two",
+        developer: "Hazelight Studios",
+        publisher: "Electronic Arts",
+        score: 89,
+        platforms: "PS4 / PS5 / Xbox / Switch / PC",
+        video: "GAWHzGNcTEw",
+        start: 0,
+        hls: "https://video.akamai.steamstatic.com/store_trailers/1426210/356092/0165ad2494097e40af29c015e8948175c3fb97a8/1750688156/hls_264_master.m3u8?t=1616514535",
+        poster: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256827093/movie.293x165.jpg?t=1616514535",
+        source: "Steam 官方宣传片",
+        website: "https://www.ea.com/games/it-takes-two",
+        official: "https://store.steampowered.com/app/1426210/It_Takes_Two/",
+        desc: "完全围绕双人合作设计，每个章节都换玩法，让平台动作、解谜和情感叙事互相推动。"
+      },
+      {
+        year: 2020,
+        title: "The Last of Us Part II",
+        developer: "Naughty Dog",
+        publisher: "Sony Interactive Entertainment",
+        score: 93,
+        platforms: "PS4",
+        video: "eOiUtRF8k28",
+        start: 0,
+        hls: "https://video.akamai.steamstatic.com/store_trailers/2531310/861867/c3dedb932f9954828dc34ded348a15bcdbe22d79/1750816628/hls_264_master.m3u8?t=1746152569",
+        poster: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257121063/fa49e8ad1f4905a611efcd2652f7d372bf08f51a/movie_600x337.jpg?t=1746152569",
+        source: "Steam 官方宣传片",
+        website: "https://www.playstation.com/en-us/games/the-last-of-us-part-ii/",
+        official: "https://store.steampowered.com/app/2531310/The_Last_of_Us_Part_II_Remastered/",
+        desc: "以电影化叙事、潜行战斗和复杂的复仇主题获得年度最佳，同时也引发了长期讨论。"
+      },
+      {
+        year: 2019,
+        title: "Sekiro: Shadows Die Twice",
+        developer: "FromSoftware",
+        publisher: "Activision",
+        score: 90,
+        platforms: "PS4 / Xbox One / PC / Stadia",
+        video: "rXMX4YJ7Lks",
+        start: 4,
+        hls: "https://video.akamai.steamstatic.com/store_trailers/814380/212986/8ba6fe8bdcdc79872f903015b5d52e1121c1fdee/1750586380/hls_264_master.m3u8?t=1553549470",
+        poster: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256745081/movie.293x165.jpg?t=1553549470",
+        source: "Steam 官方宣传片",
+        website: "https://www.sekirothegame.com/",
+        official: "https://store.steampowered.com/app/814380/Sekiro_Shadows_Die_Twice__GOTY_Edition/",
+        desc: "用架势、弹刀和忍具重塑 FromSoftware 的动作节奏，把高压战斗压缩到刀锋相接的瞬间。"
+      },
+      {
+        year: 2018,
+        title: "God of War",
+        developer: "Santa Monica Studio",
+        publisher: "Sony Interactive Entertainment",
+        score: 94,
+        platforms: "PS4 / PC",
+        video: "K0u_kAWLJOA",
+        start: 0,
+        hls: "https://video.akamai.steamstatic.com/store_trailers/1593500/403894/7384f0ba313529b3ea8a43609715cb6991785267/1750708225/hls_264_master.m3u8?t=1634742079",
+        poster: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256852991/movie.293x165.jpg?t=1634742079",
+        source: "Steam 官方宣传片",
+        website: "https://www.playstation.com/en-us/games/god-of-war/",
+        official: "https://store.steampowered.com/app/1593500/God_of_War/",
+        desc: "奎托斯转向北欧神话，单镜头叙事、父子关系和利维坦之斧共同完成系列转型。"
+      },
+      {
+        year: 2017,
+        title: "The Legend of Zelda: Breath of the Wild",
+        developer: "Nintendo EPD",
+        publisher: "Nintendo",
+        score: 97,
+        platforms: "Switch / Wii U",
+        video: "zw47_q9wbBE",
+        start: 5,
+        hls: "",
+        embed: "https://geo.dailymotion.com/player.html?video=x57lkui",
+        poster: "https://cdn.wikimg.net/en/zeldawiki/images/7/7c/BotW_Link_Gazing_at_Hyrule_Artwork.jpg",
+        source: "Dailymotion 可播放替代",
+        website: "https://www.zelda.com/breath-of-the-wild/",
+        official: "https://www.dailymotion.com/video/x57lkui",
+        desc: "用物理、化学和开放探索重写 3D 塞尔达的结构，也成为开放世界设计的长期参照。"
+      },
+      {
+        year: 2016,
+        title: "Overwatch",
+        developer: "Blizzard Entertainment",
+        publisher: "Blizzard Entertainment",
+        score: 91,
+        platforms: "PS4 / Xbox One / PC",
+        video: "FqnKB22pOC0",
+        start: 0,
+        hls: "",
+        embed: "https://geo.dailymotion.com/player.html?video=x29kxv6",
+        poster: "https://blz-contentstack-images.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltc3460da1522b612b/5cef20c84e4776020a333ed3/cinematic-trailer.jpg",
+        source: "Dailymotion 可播放替代",
+        website: "https://overwatch.blizzard.com/",
+        official: "https://www.dailymotion.com/video/x29kxv6",
+        desc: "把英雄技能、团队定位和即时射击结合，凭角色辨识度与比赛节奏打开了团队射击的新阶段。"
+      },
+      {
+        year: 2015,
+        title: "The Witcher 3: Wild Hunt",
+        developer: "CD Projekt Red",
+        publisher: "CD Projekt",
+        score: 92,
+        platforms: "PS4 / Xbox One / PC / Switch",
+        video: "c0i88t0Kacs",
+        start: 0,
+        mp4: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2039386/movie480.mp4",
+        hls: "https://video.akamai.steamstatic.com/store_trailers/292030/36174/94b7acf6e7aeba94d9c7d05de1897ecafb97d1c0/1750502205/hls_264_master.m3u8?t=1528288460",
+        poster: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/library_hero.jpg",
+        source: "Steam 官方 MP4",
+        website: "https://www.thewitcher.com/en/witcher3",
+        official: "https://store.steampowered.com/app/292030/The_Witcher_3_Wild_Hunt/",
+        desc: "以支线叙事、怪物委托和灰色道德选择建立庞大的开放世界 RPG 标杆。"
+      },
+      {
+        year: 2014,
+        title: "Dragon Age: Inquisition",
+        developer: "BioWare",
+        publisher: "Electronic Arts",
+        score: 89,
+        platforms: "PS3 / PS4 / Xbox 360 / Xbox One / PC",
+        video: "jJqxfkgSUog",
+        start: 0,
+        hls: "https://video.akamai.steamstatic.com/store_trailers/1222690/350142/39baea3b1ee835405ba5f1be96f010bdf975a9fd/1750644754/hls_264_master.m3u8?t=1614197127",
+        poster: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256823694/movie.293x165.jpg?t=1614197127",
+        source: "Steam 官方宣传片",
+        website: "https://www.ea.com/games/dragon-age/dragon-age-inquisition",
+        official: "https://store.steampowered.com/app/1222690/Dragon_Age_Inquisition/",
+        desc: "作为首届 TGA 年度最佳游戏，它以队伍叙事、战略地图和庞大奇幻世界承接了 BioWare RPG 传统。"
+      }
+    ];
+
+    const timeline = document.querySelector("#timeline");
+    const sort = document.querySelector("#sort");
+    const search = document.querySelector("#search");
+    const dailymotionFrames = new Map();
+
+    function scoreColor(score) {
+      if (score >= 95) return "var(--green)";
+      if (score >= 90) return "var(--gold)";
+      return "var(--cyan)";
+    }
+
+    function mediaMarkup(game) {
+      if (game.mp4) {
+        const posterStyle = game.poster ? ` style="--poster: url('${game.poster}')"` : "";
+        return `
+          <video
+            class="direct-video"
+            controls
+            preload="metadata"
+            playsinline
+            poster="${game.poster}"
+            src="${game.mp4}#t=${game.start},${game.start + 60}"></video>
+          <button class="native-poster" type="button"${posterStyle} aria-label="播放 ${game.title}">
+            <span class="embed-play-button"><span>▶</span>播放</span>
+          </button>
+          <span class="video-badge">约 1 分钟视频</span>
+          <span class="source-tag">${game.source}</span>
+        `;
+      }
+
+      if (game.embed) {
+        const posterStyle = game.poster ? ` style="--poster: url('${game.poster}')"` : "";
+        return `
+          <div class="embed-placeholder"${posterStyle}>
+            <div class="embed-hint">播放器点击后才加载，避免页面打开即自动播放。</div>
+            <button
+              class="embed-play-button"
+              type="button"
+              data-embed="${game.embed}"
+              data-player-id="${game.year}"
+              data-title="${game.year} ${game.title} 可播放视频"
+              data-poster="${game.poster}">
+              <span>▶</span>
+              播放
+            </button>
+          </div>
+          <span class="video-badge">点击后播放</span>
+          <span class="source-tag">${game.source}</span>
+        `;
+      }
+
+      if (game.hls) {
+        return `
+          <video
+            class="steam-video"
+            controls
+            preload="metadata"
+            playsinline
+            poster="${game.poster}"
+            data-hls="${game.hls}"
+            data-start="${game.start}"
+            data-end="${game.start + 60}"></video>
+          <span class="video-badge">约 1 分钟视频</span>
+          <span class="source-tag">${game.source}</span>
+        `;
+      }
+
+      const posterStyle = game.poster ? ` style="--poster: url('${game.poster}')"` : "";
+      return `
+        <div class="video-fallback"${posterStyle}>
+          <div>
+            <strong>需从官方页面播放</strong>
+            <p>${game.title} 没有找到稳定可直连的官方视频流。本地页面保留官网和官方视频页入口。</p>
+          </div>
+        </div>
+        <span class="video-badge">官方页面播放</span>
+        <span class="source-tag">${game.source}</span>
+      `;
+    }
+
+    function initializeVideos() {
+      document.querySelectorAll("video").forEach((video) => {
+        video.pause();
+        video.autoplay = false;
+        video.addEventListener("play", () => {
+          hideNativePoster(video);
+          pauseOtherPlayers(video);
+        });
+      });
+
+      document.querySelectorAll(".steam-video").forEach((video) => {
+        const src = video.dataset.hls;
+        const start = Number(video.dataset.start || 0);
+        const end = Number(video.dataset.end || start + 60);
+
+        if (video.canPlayType("application/vnd.apple.mpegurl")) {
+          video.src = src;
+        } else if (window.Hls && Hls.isSupported()) {
+          const hls = new Hls({ maxBufferLength: 70 });
+          hls.loadSource(src);
+          hls.attachMedia(video);
+        } else {
+          video.insertAdjacentHTML("afterend", `
+            <div class="video-fallback">
+              <div>
+                <strong>当前浏览器不支持 HLS</strong>
+                <p>请使用 Safari，或确认页面可以访问 hls.js 播放库。</p>
+              </div>
+            </div>
+          `);
+          return;
+        }
+
+        video.addEventListener("loadedmetadata", () => {
+          if (start > 0 && Number.isFinite(video.duration)) {
+            video.currentTime = start;
+          }
+        }, { once: true });
+
+        video.addEventListener("timeupdate", () => {
+          if (video.currentTime >= end) {
+            video.pause();
+          }
+        });
+      });
+
+      initializeDailymotionFrames();
+      initializeEmbedPlaceholders();
+      initializeNativePosters();
+    }
+
+    function initializeNativePosters() {
+      document.querySelectorAll(".native-poster").forEach((button) => {
+        button.addEventListener("click", () => {
+          const video = button.parentElement.querySelector("video");
+          if (!video) return;
+          button.classList.add("hidden");
+          video.play();
+        });
+      });
+    }
+
+    function hideNativePoster(video) {
+      const poster = video.parentElement.querySelector(".native-poster");
+      if (poster) {
+        poster.classList.add("hidden");
+      }
+    }
+
+    function initializeDailymotionFrames() {
+      dailymotionFrames.clear();
+      document.querySelectorAll('iframe[data-player="dailymotion"]').forEach((frame) => {
+        dailymotionFrames.set(frame.contentWindow, frame);
+      });
+    }
+
+    function initializeEmbedPlaceholders() {
+      document.querySelectorAll(".embed-play-button").forEach((button) => {
+        button.addEventListener("click", () => loadEmbedPlayer(button));
+      });
+    }
+
+    function loadEmbedPlayer(button) {
+      const { embed, playerId, title, poster } = button.dataset;
+      pauseHtmlVideos();
+      unloadEmbedPlayers();
+
+      window.setTimeout(() => {
+        if (!button.isConnected) return;
+
+        const frame = document.createElement("iframe");
+        frame.title = title;
+        frame.loading = "lazy";
+        frame.allow = "autoplay; fullscreen; picture-in-picture; web-share";
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        frame.dataset.player = "dailymotion";
+        frame.dataset.embed = embed;
+        frame.dataset.playerId = playerId;
+        frame.dataset.title = title;
+        frame.dataset.poster = poster || "";
+        frame.src = `${embed}&api=postMessage&id=${playerId}-${Date.now()}&autoplay=1&queue-enable=false`;
+
+        button.closest(".embed-placeholder").replaceWith(frame);
+        dailymotionFrames.set(frame.contentWindow, frame);
+      }, 80);
+    }
+
+    function unloadEmbedPlayers(activeFrame = null) {
+      document.querySelectorAll('iframe[data-player="dailymotion"]').forEach((frame) => {
+        if (frame === activeFrame) return;
+        const placeholder = createEmbedPlaceholder(frame.dataset);
+        dailymotionFrames.delete(frame.contentWindow);
+        frame.replaceWith(placeholder);
+      });
+      initializeEmbedPlaceholders();
+    }
+
+    function createEmbedPlaceholder(data) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "embed-placeholder";
+      if (data.poster) {
+        wrapper.style.setProperty("--poster", `url('${data.poster}')`);
+      }
+      wrapper.innerHTML = `<div class="embed-hint">播放器点击后才加载，避免页面打开即自动播放。</div>`;
+
+      const button = document.createElement("button");
+      button.className = "embed-play-button";
+      button.type = "button";
+      button.dataset.embed = data.embed;
+      button.dataset.playerId = data.playerId;
+      button.dataset.title = data.title;
+      button.dataset.poster = data.poster || "";
+      button.innerHTML = `
+        <span>▶</span>
+        播放
+      `;
+      wrapper.append(button);
+      return wrapper;
+    }
+
+    function pauseHtmlVideos(activePlayer = null) {
+      document.querySelectorAll("video").forEach((video) => {
+        if (video !== activePlayer) {
+          video.pause();
+        }
+      });
+    }
+
+    function pauseOtherPlayers(activePlayer) {
+      pauseHtmlVideos(activePlayer);
+
+      document.querySelectorAll('iframe[data-player="dailymotion"]').forEach((frame) => {
+        if (frame !== activePlayer && frame.contentWindow) {
+          sendPauseToFrame(frame);
+        }
+      });
+
+      unloadEmbedPlayers(activePlayer);
+    }
+
+    function sendPauseToFrame(frame) {
+      const message = { command: "pause" };
+      frame.contentWindow.postMessage(message, "*");
+      frame.contentWindow.postMessage(JSON.stringify(message), "*");
+    }
+
+    window.addEventListener("message", (event) => {
+      const frame = dailymotionFrames.get(event.source);
+      if (!frame) return;
+
+      const data = typeof event.data === "string" ? event.data : JSON.stringify(event.data || {});
+      if (data.includes("play")) {
+        pauseOtherPlayers(frame);
+      }
+    });
+
+    function render() {
+      const keyword = search.value.trim().toLowerCase();
+      let list = games.filter((game) => {
+        const haystack = `${game.year} ${game.title} ${game.developer} ${game.publisher} ${game.platforms}`.toLowerCase();
+        return haystack.includes(keyword);
+      });
+
+      if (sort.value === "asc") {
+        list = list.sort((a, b) => a.year - b.year);
+      } else if (sort.value === "score") {
+        list = list.sort((a, b) => b.score - a.score || b.year - a.year);
+      } else {
+        list = list.sort((a, b) => b.year - a.year);
+      }
+
+      timeline.innerHTML = list.map((game) => `
+        <article class="game-card">
+          <div class="video-box">
+            ${mediaMarkup(game)}
+          </div>
+          <div class="game-body">
+            <div class="topline">
+              <div class="year">${game.year}</div>
+              <div class="score" style="--score-color: ${scoreColor(game.score)}">
+                ${game.score}
+                <small>MC</small>
+              </div>
+            </div>
+            <h2 class="game-title">${game.title}</h2>
+            <ul class="meta">
+              <li>${game.developer}</li>
+              <li>${game.publisher}</li>
+              <li>${game.platforms}</li>
+            </ul>
+            <p class="desc">${game.desc}</p>
+            <div class="actions">
+              <a class="btn primary" href="${game.website}" target="_blank" rel="noreferrer">游戏官网</a>
+              <a class="btn" href="${game.official}" target="_blank" rel="noreferrer">打开视频来源</a>
+              <a class="btn" href="https://www.metacritic.com/search/${encodeURIComponent(game.title)}/" target="_blank" rel="noreferrer">查看评分参考</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      if (!list.length) {
+        timeline.innerHTML = `<p class="desc">没有找到匹配的游戏。</p>`;
+      }
+
+      initializeVideos();
+    }
+
+    sort.addEventListener("change", render);
+    search.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
